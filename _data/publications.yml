@@ -1,4 +1,10 @@
 preprints:
+  - title : "Exact Bayesian layers via characteristic functions"
+    authors : "William H. W. Thompson, Guillaume St-Onge, Laurent Hébert-Dufresne, Jean-Gabriel Young"
+    arxiv : "https://arxiv.org/abs/2611.26426"
+    year : 2026
+    insubmission : true
+
   - title : "Probability generating functions for epidemiological time series"
     authors : "Mariah C. Boudreau, Guillaume St-Onge"
     arxiv : "https://arxiv.org/abs/2610.17138"
