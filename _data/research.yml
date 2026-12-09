@@ -1,0 +1,175 @@
+# Research areas — one tile on /research/, one page at /research/<slug>/.
+#
+# Papers are referenced by an id that must appear in the paper's `fulltext`,
+# `arxiv` or `medrxiv` URL in publications.yml (a DOI or an arXiv number).
+# The build fails if an id matches no paper, so typos are caught.
+#
+# Optional per area:
+#   image:     /assets/research/<file>   (replaces the placeholder illustration)
+#   callout:   highlighted box at the top of the area page
+#   spotlight: featured paper at the bottom of the area page
+# Optional per direction:
+#   links:     extra links (label + url), e.g. code or notes
+
+- slug: networks
+  title: Complex networks modeling
+  art: networks
+  tagline: Inferring how networks form, what their structure reveals, and how to compare them.
+  summary: >-
+    Network data never come with instructions. We develop statistical models to
+    infer how networks formed, what their structure means, and how to compare
+    them — and mathematical tools to reduce the dynamics they support to their
+    essentials.
+  directions:
+    - title: Network archaeology
+      text: >-
+        Reconstructing the past of a network from its present structure:
+        when the history of a growing network can be recovered, and how to
+        infer it exactly and efficiently.
+      papers:
+        - 10.1103/PhysRevX.9.041056
+        - 10.1103/PhysRevLett.126.038301
+        - 10.1103/PhysRevE.97.032309
+    - title: Inferring and comparing structure
+      text: >-
+        What structure can be detected in a network, how to compare networks in
+        a principled way, and which "complex" features are mere artifacts of how
+        the network was built.
+      papers:
+        - 10.1103/PhysRevE.98.032309
+        - 10.1098/rspa.2019.0744
+        - 10.1103/PhysRevE.101.062302
+    - title: Dimension reduction of network dynamics
+      text: >-
+        Compressing high-dimensional dynamics on networks into a few equations
+        that preserve their essential collective behavior, such as
+        synchronization.
+      papers:
+        - 10.1103/PhysRevResearch.2.043215
+
+- slug: contagion
+  title: Contagion on networks
+  art: contagion
+  tagline: How group structure shapes the spread of diseases, behaviors, and information.
+  summary: >-
+    Real contagions spread through groups — households, workplaces, classrooms,
+    online communities — not just through pairwise contacts. We develop
+    mathematical frameworks for these higher-order structures and uncover the
+    new phenomena they produce.
+  directions:
+    - title: Mesoscopic localization
+      text: >-
+        Contagions that concentrate and survive only around large groups, with
+        direct consequences for interventions such as cancelling large
+        gatherings, and for the siloing of information in organizations.
+      papers:
+        - 10.1103/PhysRevLett.126.098301
+        - 10.1103/PhysRevE.103.032301
+        - 10.1038/s42005-021-00788-w
+        - 10.1088/2632-072X/ace602
+    - title: Nonlinear contagion, behavior, and adaptation
+      text: >-
+        How heterogeneous exposure, social reinforcement, conformity, and
+        changing group membership reshape spreading — producing discontinuous
+        transitions, bistability, and new dynamical regimes.
+      papers:
+        - 10.1103/PhysRevLett.127.158301
+        - 10.1038/s41467-025-59777-0
+        - "2603.28566"
+        - "2605.25875"
+    - title: Inference bias
+      text: >-
+        Heterogeneity and averaging can make a simple, linear contagion look
+        complex in data — a pitfall for anyone inferring transmission mechanisms
+        from incidence data.
+      papers:
+        - 10.1073/pnas.2312202121
+        - "2605.00791"
+    - title: Generating functions
+      text: >-
+        Exact descriptions of the randomness of outbreaks with probability
+        generating functions, turned into practical computational tools.
+      papers:
+        - "2610.17138"
+      links:
+        - label: cosmo-notes
+          url: https://cosmo-notes.github.io/
+  spotlight:
+    kicker: Review
+    paper: 10.1038/s44260-025-00050-2
+    text: >-
+      Diseases, beliefs, and stories rarely spread alone. This review surveys how
+      interacting contagions are modeled across fields, and calls for a unified
+      science of biological and social contagions.
+
+- slug: surveillance
+  title: Sentinel surveillance
+  art: surveillance
+  tagline: Designing global systems that detect emerging pathogens as early as possible.
+  summary: >-
+    Detecting an emerging pathogen early buys precious time. We build global
+    transmission models to design and evaluate surveillance systems, such as
+    wastewater sampling of aircraft at international airports.
+  directions:
+    - title: Modeling global spread
+      text: >-
+        Multi-scale stochastic models that combine international flight data
+        with local transmission to follow a pathogen from its origin to the rest
+        of the world.
+      papers:
+        - 10.1038/s41591-025-03501-4
+        - 10.64898/2026.02.27.26347250
+    - title: Designing sentinel networks
+      text: >-
+        Which airports to monitor: a handful of well-chosen sentinel sites can
+        provide early warning, while adding more brings diminishing returns.
+        Models reveal blind spots and optimize resources.
+      papers:
+        - 10.1038/s41591-025-03501-4
+    - title: Comparing surveillance modalities
+      text: >-
+        Aircraft wastewater versus clinical genomic sampling in intensive care
+        units: how much earlier each detects a new threat, and how confirmatory
+        testing builds confidence.
+      papers:
+        - 10.64898/2026.02.27.26347250
+
+- slug: forecasting
+  title: Epidemic forecasting
+  art: forecasting
+  tagline: Building, evaluating, and deploying epidemic forecasts in real time.
+  callout:
+    label: Live
+    text: >-
+      We are currently submitting weekly forecasts of influenza hospital
+      admissions to the CDC FluSight challenge with our model, NU-EMBERS.
+    url: https://www.cdc.gov/flu-forecasting/data-vis/current-week.html
+    linkText: See the current forecasts
+  summary: >-
+    Forecasts and scenario projections can guide public health decisions only if
+    they are well calibrated and honestly evaluated. We build forecasting models,
+    develop methods to score them, and create fast tools for real-time outbreak
+    analytics.
+  directions:
+    - title: Real-time forecasting
+      text: >-
+        Operational forecasts submitted every week during the influenza season,
+        alongside other teams, to inform public health planning.
+      links:
+        - label: CDC FluSight
+          url: https://www.cdc.gov/flu-forecasting/data-vis/current-week.html
+    - title: Evaluating forecasts and scenarios
+      text: >-
+        Principled ways to score probabilistic forecasts and long-term scenario
+        projections, from ensembles of scenarios to multivariate scores for
+        whole epidemic trajectories.
+      papers:
+        - 10.1016/j.epidem.2024.100748
+        - 10.1016/j.epidem.2026.100929
+    - title: Outbreak analytics
+      text: >-
+        Fast Bayesian inference and short-term forecasts from noisy surveillance
+        data, and better practices for estimating the reproduction number.
+      papers:
+        - "2610.17138"
+        - 10.1016/j.epidem.2026.100885

@@ -40,3 +40,32 @@ export interface NewsItem {
   url?: string;
   html?: string; // note text pre-rendered to HTML at build time
 }
+
+// ---- Research areas (_data/research.yml) ----
+
+export type ResearchArt = "networks" | "contagion" | "surveillance" | "forecasting";
+
+export interface ResearchLink {
+  label: string;
+  url: string;
+}
+
+export interface ResearchDirection {
+  title: string;
+  text: string;
+  papers: Publication[]; // resolved from ids at build time
+  links: ResearchLink[];
+}
+
+export interface ResearchArea {
+  slug: string;
+  title: string;
+  art: ResearchArt;
+  tagline: string;
+  summary: string;
+  image?: string;
+  callout?: { label: string; text: string; url: string; linkText: string };
+  directions: ResearchDirection[];
+  spotlight?: { kicker: string; paper: Publication; text: string };
+  papers: Publication[]; // every paper cited in the area, newest first, deduplicated
+}

@@ -1,122 +1,70 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import type { IconType } from "react-icons";
-import { FiArrowUpRight, FiGlobe, FiTrendingUp, FiUsers } from "react-icons/fi";
+import Link from "next/link";
+import { FiArrowRight } from "react-icons/fi";
+import AreaFigure from "@/components/AreaFigure";
+import { getResearchAreas } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Research" };
 
-type Link = { label: string; href: string };
-
-type Project = {
-  scale: string;
-  title: string;
-  description: string;
-  icon: IconType; // shown in the header until an image is provided
-  image?: string; // e.g. "/assets/research/groups.png" (put files in public/assets/research/)
-  links: Link[];
-};
-
-const projects: Project[] = [
-  {
-    scale: "Groups",
-    title: "Contagion on higher-order networks",
-    description:
-      "Diseases, ideas, and behaviors often spread within groups, like households, classrooms, and online communities, not just between pairs of people. We study how group structure creates surprises: sudden outbreaks, hidden hotspots, and persistent pockets of spread.",
-    icon: FiUsers,
-    links: [
-      { label: "Phys. Rev. Lett. 2021", href: "https://doi.org/10.1103/PhysRevLett.127.158301" },
-      { label: "Commun. Phys. 2022", href: "https://doi.org/10.1038/s42005-021-00788-w" },
-      { label: "Nat. Commun. 2025", href: "https://doi.org/10.1038/s41467-025-59777-0" },
-    ],
-  },
-  {
-    scale: "Populations",
-    title: "Generating functions and epidemic forecasting",
-    description:
-      "Outbreaks are random: small chance events decide whether a spark fizzles or takes off. We describe that randomness exactly with probability generating functions, and we build and evaluate forecasts of how epidemics will unfold.",
-    icon: FiTrendingUp,
-    links: [
-      { label: "arXiv 2026", href: "https://arxiv.org/abs/2610.17138" },
-      { label: "Epidemics 2024", href: "https://doi.org/10.1016/j.epidem.2024.100748" },
-      { label: "Epidemics 2026", href: "https://doi.org/10.1016/j.epidem.2026.100929" },
-      { label: "cosmo-notes", href: "https://cosmo-notes.github.io/" },
-    ],
-  },
-  {
-    scale: "The world",
-    title: "Global spread and pandemic preparedness",
-    description:
-      "Air travel connects cities into one network that pathogens use to move around the planet. We model how emerging pathogens spread globally, and we design surveillance systems, like wastewater monitoring at airports, that detect them as early as possible.",
-    icon: FiGlobe,
-    links: [
-      { label: "Nat. Med. 2025", href: "https://doi.org/10.1038/s41591-025-03501-4" },
-      { label: "medRxiv 2026", href: "https://doi.org/10.64898/2026.02.27.26347250" },
-    ],
-  },
-];
-
 export default function ResearchPage() {
+  const areas = getResearchAreas();
+
   return (
     <div className="mx-auto max-w-5xl px-6 py-16">
-      <h1 className="font-serif text-4xl font-semibold tracking-tight">Research</h1>
-      <p className="mt-3 max-w-2xl text-muted">
-        My research follows contagion across scales — from the small groups
-        where it starts, to the populations where it grows, to the global
-        networks that carry it around the world.
+      <p className="text-sm font-medium uppercase tracking-[0.18em] text-accent">Research</p>
+      <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+        How things spread, and how to see them coming.
+      </h1>
+      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
+        We combine network science, stochastic processes, and Bayesian inference
+        to understand contagion — from the mathematics of how it unfolds on
+        networks to tools that help public health detect and forecast epidemics.
       </p>
 
-      <div className="mt-10 grid gap-6 md:grid-cols-3">
-        {projects.map((p) => {
-          const Icon = p.icon;
-          return (
-            <article
-              key={p.scale}
-              className="flex flex-col overflow-hidden rounded-2xl border border-border transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-lg"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden bg-surface">
-                {p.image ? (
-                  <Image
-                    src={p.image}
-                    alt={p.title}
-                    fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    className="object-cover"
-                  />
-                ) : (
-                  <div className="grid h-full place-items-center">
-                    <div className="grid h-16 w-16 place-items-center rounded-full bg-accent-soft text-accent">
-                      <Icon size={28} />
-                    </div>
-                  </div>
-                )}
-              </div>
-              <div className="flex flex-1 flex-col p-5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-                  {p.scale}
-                </p>
-                <h2 className="mt-1 font-serif text-xl font-medium leading-snug text-foreground">
-                  {p.title}
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{p.description}</p>
-                <ul className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-5 text-sm">
-                  {p.links.map((l) => (
-                    <li key={l.href}>
-                      <a
-                        href={l.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-0.5 text-accent hover:underline"
-                      >
-                        {l.label}
-                        <FiArrowUpRight size={13} />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          );
-        })}
+      <div className="mt-12 grid gap-6 sm:grid-cols-2">
+        {areas.map((a, i) => (
+          <Link
+            key={a.slug}
+            href={`/research/${a.slug}/`}
+            className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-background transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-lg"
+          >
+            <div className="relative">
+              <AreaFigure area={a} sizes="(min-width: 640px) 50vw, 100vw" className="aspect-[4/3]" hover />
+              {a.callout && (
+                <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-background/90 px-3 py-1 text-xs font-medium text-foreground shadow-sm ring-1 ring-border backdrop-blur">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+                  </span>
+                  {a.callout.label}
+                </span>
+              )}
+            </div>
+            <div className="flex flex-1 flex-col p-6">
+              <p className="font-serif text-sm italic text-accent">
+                {String(i + 1).padStart(2, "0")}
+              </p>
+              <h2 className="mt-1 font-serif text-2xl font-medium leading-snug text-foreground">
+                {a.title}
+              </h2>
+              <p className="mt-2 leading-relaxed text-muted">{a.tagline}</p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {a.directions.map((d) => (
+                  <li
+                    key={d.title}
+                    className="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent"
+                  >
+                    {d.title}
+                  </li>
+                ))}
+              </ul>
+              <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium text-foreground transition-colors group-hover:text-accent">
+                Explore
+                <FiArrowRight className="transition-transform group-hover:translate-x-1" />
+              </span>
+            </div>
+          </Link>
+        ))}
       </div>
     </div>
   );
