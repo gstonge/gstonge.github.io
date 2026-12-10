@@ -108,16 +108,18 @@
   directions:
     - title: Designing sentinel networks
       text: >-
-        Which airports to monitor: a handful of well-chosen sentinel sites can
-        provide early warning, while adding more brings diminishing returns.
-        Models reveal blind spots and optimize resources.
+        Infectious diseases spread through global mobility networks, but
+        pathogen surveillance is costly: sentinel sites must be selected
+        strategically. We use multiscale stochastic models to describe realistic
+        spatiotemporal dynamics, optimize sentinel networks, and translate
+        detections into estimates of importation and local transmission.
       papers:
         - 10.1038/s41591-025-03501-4
     - title: Comparing surveillance modalities
       text: >-
-        Aircraft wastewater versus clinical genomic sampling in intensive care
-        units: how much earlier each detects a new threat, and how confirmatory
-        testing builds confidence.
+        Clinical and environmental surveillance capture different signals of an
+        epidemic. Comparing them within a common modeling framework reveals their
+        trade-offs for the early detection of emerging pathogens.
       papers:
         - 10.64898/2026.02.27.26347250
 
