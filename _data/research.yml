@@ -150,6 +150,8 @@
       links:
         - label: CDC FluSight
           url: https://www.cdc.gov/flu-forecasting/data-vis/current-week.html
+        - label: See how we do
+          url: https://reichlab.io/flusight-dashboard/eval.html
     - title: Evaluating and aggregating predictions
       text: >-
         We develop ensembling procedures and scoring rules to aggregate
