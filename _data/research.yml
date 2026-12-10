@@ -44,7 +44,7 @@
     - title: Dimension reduction of network dynamics
       text: >-
         Dynamics on networks are often high dimensional, limiting analysis and
-        insights. Dimension reduction aims at compressing them into a few
+        insight. Dimension reduction aims to compress them into a few
         equations that preserve their essential collective behavior, such as
         synchronization or the onset of spreading in contagions.
       papers:
