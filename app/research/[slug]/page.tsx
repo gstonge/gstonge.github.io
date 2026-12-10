@@ -92,9 +92,9 @@ export default async function ResearchAreaPage({ params }: { params: Promise<Par
         </aside>
       )}
 
-      {/* Directions */}
+      {/* Themes */}
       <section className="mt-16">
-        <h2 className="font-serif text-3xl font-semibold tracking-tight">Key directions</h2>
+        <h2 className="font-serif text-3xl font-semibold tracking-tight">Themes</h2>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {area.directions.map((d) => (
             <article
