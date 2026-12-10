@@ -47,7 +47,7 @@
         Dynamics on networks are often high dimensional, limiting analysis and
         insight. Dimension reduction aims to compress them into a few
         equations that preserve their essential collective behavior, such as
-        synchronization or the onset of spreading in contagions.
+        synchronization or the onset of spreading.
       papers:
         - 10.1103/PhysRevResearch.2.043215
 
