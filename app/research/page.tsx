@@ -12,16 +12,11 @@ export default function ResearchPage() {
   return (
     <div className="mx-auto max-w-5xl px-6 py-16">
       <p className="text-sm font-medium uppercase tracking-[0.18em] text-accent">Research</p>
-      <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold leading-[1.15] tracking-tight">
+      <h1 className="mt-3 font-serif text-4xl font-semibold leading-[1.15] tracking-tight">
         How things connect, and how that shapes contagion.
       </h1>
-      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-        We combine network science, stochastic processes, and Bayesian inference
-        to understand contagion — from the mathematics of how it unfolds on
-        networks to tools that help public health detect and forecast epidemics.
-      </p>
 
-      <div className="mt-12 grid gap-6 sm:grid-cols-2">
+      <div className="mt-10 grid gap-6 sm:grid-cols-2">
         {areas.map((a) => (
           <Link
             key={a.slug}
