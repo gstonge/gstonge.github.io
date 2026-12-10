@@ -229,22 +229,25 @@ function Surveillance() {
 
 function Forecasting() {
   const r = rng(5);
-  const now = 250;
+  const peak = 255;
+  const now = 200; // forecast made on the rising side, before the peak
   const axis = 250;
-  const curve = (x: number) => 230 - 140 * Math.exp(-(((x - 255) / 75) ** 2));
+  const curve = (x: number) => 230 - 140 * Math.exp(-(((x - peak) / 75) ** 2));
   const step = 13.5;
   // observed data up to "now" (filled), held-out data after it (white faces)
-  const obs = Array.from({ length: 16 }, (_, i) => {
+  const obs = Array.from({ length: 12 }, (_, i) => {
     const x = 40 + i * step;
     return { x, y: curve(x) + (r() - 0.5) * 14 };
   });
-  const held = Array.from({ length: 9 }, (_, i) => {
+  const held = Array.from({ length: 13 }, (_, i) => {
     const x = now + 8 + i * step;
     return { x, y: curve(x) + (r() - 0.5) * 16 };
   });
-  // forecast: median + nested prediction intervals that keep widening with the horizon
-  const fut = Array.from({ length: 25 }, (_, i) => now + i * 5);
-  const width = (x: number, scale: number) => scale * (5 + 4.6 * Math.sqrt(x - now));
+  // forecast: median + nested prediction intervals. Width grows with the horizon, and is
+  // largest around the peak, whose timing and height are the most uncertain.
+  const fut = Array.from({ length: 35 }, (_, i) => now + i * 5);
+  const width = (x: number, scale: number) =>
+    scale * (3 + 2.2 * Math.sqrt(x - now) + 22 * Math.exp(-(((x - peak) / 32) ** 2)));
   const band = (scale: number) => {
     const up = fut.map((x) => `${x},${curve(x) - width(x, scale)}`);
     const lo = [...fut].reverse().map((x) => `${x},${Math.min(axis, curve(x) + width(x, scale))}`);
