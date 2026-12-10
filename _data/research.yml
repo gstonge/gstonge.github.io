@@ -165,7 +165,7 @@
     - title: Outbreak analytics
       text: >-
         Branching process theory and probability generating functions are
-        fundamental tools of mathematical epidemiology, yet are rarely used in real time during an outbreak. We
+        fundamental in mathematical epidemiology, yet are rarely used in real time during an outbreak. We
         turn them into efficient computational tools for Bayesian inference and
         short-term forecasts from noisy surveillance data.
       papers:
