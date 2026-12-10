@@ -107,9 +107,9 @@ articles:
     arxiv : "https://arxiv.org/abs/2203.00745"
     fulltext : "https://doi.org/10.1088/2632-072X/ace602"
     year : 2023
-    journal : J. phys. Complex.
+    journal : J. Phys. Complex.
     volume : 4
-    pagenumber : 035002
+    pagenumber : "035002"
 
   - title : "Source-sink behavioural dynamics limit institutional evolution in a group-structured society"
     authors : "Laurent Hébert-Dufresne, Timothy M. Waring, Guillaume St-Onge, Meredith T. Niles, Laura Kati Corlew, Matthew P. Dube, Stephanie J. Miller, Nicholas Gotelli, Brian J. McGill"
@@ -162,7 +162,7 @@ articles:
     arxiv : "https://arxiv.org/abs/2004.10203"
     fulltext: "https://doi.org/10.1103/PhysRevE.103.032301"
     volume: 103
-    pagenumber: 032301
+    pagenumber: "032301"
     year : 2021
     journal: Phys. Rev. E
 
