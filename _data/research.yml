@@ -150,11 +150,9 @@
           url: https://www.cdc.gov/flu-forecasting/data-vis/current-week.html
     - title: Evaluating and aggregating predictions
       text: >-
-        Scenario projections require different evaluation criteria than
-        short-term forecasts, and stochastic models produce whole trajectories
-        rather than single values. We develop ensembling procedures and
-        multivariate scoring rules, such as the energy score, to aggregate
-        predictions and evaluate their calibration and sharpness.
+        We develop ensembling procedures and scoring rules to aggregate
+        stochastic predictions and evaluate their performance, for both
+        long-term scenario projections and short-term forecasts.
       papers:
         - 10.1016/j.epidem.2024.100748
         - 10.1016/j.epidem.2026.100929
@@ -169,6 +167,7 @@
       links:
         - label: cosmo-notes
           url: https://cosmo-notes.github.io/
+          note: "More on probability generating functions:"
   spotlight:
     kicker: Review
     paper: 10.1016/j.epidem.2026.100885

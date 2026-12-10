@@ -130,6 +130,7 @@ export default async function ResearchAreaPage({ params }: { params: Promise<Par
                   ))}
                   {d.links.map((l) => (
                     <li key={l.url}>
+                      {l.note && <span className="text-muted">{l.note} </span>}
                       <a
                         href={l.url}
                         target="_blank"

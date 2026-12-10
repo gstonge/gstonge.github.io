@@ -48,6 +48,8 @@ export type ResearchArt = "networks" | "contagion" | "surveillance" | "forecasti
 export interface ResearchLink {
   label: string;
   url: string;
+  /** optional lead-in text shown before the link */
+  note?: string;
 }
 
 export interface ResearchDirection {
