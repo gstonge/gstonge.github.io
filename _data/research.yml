@@ -166,6 +166,9 @@
         short-term forecasts from noisy surveillance data.
       papers:
         - "2610.17138"
+      links:
+        - label: cosmo-notes
+          url: https://cosmo-notes.github.io/
   spotlight:
     kicker: Review
     paper: 10.1016/j.epidem.2026.100885
