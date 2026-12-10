@@ -110,9 +110,10 @@
       text: >-
         Infectious diseases spread through global mobility networks, but
         pathogen surveillance is costly: sentinel sites must be selected
-        strategically. We develop models to describe realistic
-        spatiotemporal dynamics, optimize sentinel networks, and translate
-        detections into estimates of importation and local transmission.
+        strategically. We develop efficient and realistic
+        spatiotemporal models of contagion to optimize sentinel networks and
+        translate detections into estimates of importation and local
+        transmission.
       papers:
         - 10.1038/s41591-025-03501-4
     - title: Comparing surveillance modalities
