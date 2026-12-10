@@ -243,11 +243,20 @@ function Forecasting() {
     const x = now + 8 + i * step;
     return { x, y: curve(x) + (r() - 0.5) * 16 };
   });
-  // forecast: median + nested prediction intervals. Width grows with the horizon, and is
-  // largest around the peak, whose timing and height are the most uncertain.
-  const fut = Array.from({ length: 35 }, (_, i) => now + i * 5);
+  // forecast: median + nested prediction intervals (half-widths of the outer band).
+  // Already visible at the first horizon, widens monotonically up to the peak (the most
+  // uncertain part), then narrows only slightly: still clearly uncertain at the end.
+  const end = 370;
+  const fut = Array.from({ length: (end - now) / 5 + 1 }, (_, i) => now + i * 5);
+  const w0 = 16; // first horizon
+  const wPeak = 48; // at the peak
+  const wEnd = 38; // last horizon
+  const smooth = (t: number) => t * t * (3 - 2 * t); // smoothstep: flat at both ends
   const width = (x: number, scale: number) =>
-    scale * (3 + 2.2 * Math.sqrt(x - now) + 22 * Math.exp(-(((x - peak) / 32) ** 2)));
+    scale *
+    (x <= peak
+      ? w0 + (wPeak - w0) * smooth((x - now) / (peak - now))
+      : wPeak - (wPeak - wEnd) * smooth((x - peak) / (end - peak)));
   const band = (scale: number) => {
     const up = fut.map((x) => `${x},${curve(x) - width(x, scale)}`);
     const lo = [...fut].reverse().map((x) => `${x},${Math.min(axis, curve(x) + width(x, scale))}`);
