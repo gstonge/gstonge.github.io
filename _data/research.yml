@@ -106,14 +106,6 @@
     transmission models to design and evaluate surveillance systems, such as
     wastewater sampling of aircraft at international airports.
   directions:
-    - title: Modeling global spread
-      text: >-
-        Multi-scale stochastic models that combine international flight data
-        with local transmission to follow a pathogen from its origin to the rest
-        of the world.
-      papers:
-        - 10.1038/s41591-025-03501-4
-        - 10.64898/2026.02.27.26347250
     - title: Designing sentinel networks
       text: >-
         Which airports to monitor: a handful of well-chosen sentinel sites can
