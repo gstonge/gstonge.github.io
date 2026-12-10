@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FiArrowLeft, FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import AreaFigure from "@/components/AreaFigure";
-import PublicationItem from "@/components/PublicationItem";
 import { getResearchAreas } from "@/lib/data";
 import type { Publication } from "@/lib/types";
 
@@ -168,19 +167,12 @@ export default async function ResearchAreaPage({ params }: { params: Promise<Par
         </div>
       </section>
 
-      {/* Papers */}
-      {area.papers.length > 0 && (
-        <section className="mt-16">
-          <h2 className="font-serif text-3xl font-semibold tracking-tight">
-            Papers <span className="text-xl font-normal text-muted">({area.papers.length})</span>
-          </h2>
-          <ul className="mt-8">
-            {area.papers.map((p) => (
-              <PublicationItem key={p.title} publi={p} />
-            ))}
-          </ul>
-        </section>
-      )}
+      <Link
+        href="/publications/"
+        className="mt-12 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+      >
+        See all publications <FiArrowRight />
+      </Link>
 
       {/* Prev / next */}
       <nav className="mt-16 grid gap-4 border-t border-border pt-8 sm:grid-cols-2">
