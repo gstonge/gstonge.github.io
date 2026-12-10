@@ -16,10 +16,11 @@
   art: networks
   tagline: Inferring how networks form and what their structure reveals.
   summary: >-
-    Networks do not come with an instruction manual: they evolve, are measured
-    imperfectly, and support complex dynamics. We develop models to describe and
-    infer how networks form and what their structure reveals, and mathematical
-    approaches to capture the dynamics unfolding on them.
+    Social contacts, human mobility, and protein interactions all form complex
+    networks. They evolve, are measured imperfectly, and support intricate
+    dynamics. We develop models to describe how networks form and what their
+    structure reveals, and mathematical approaches to capture the dynamics
+    unfolding on them.
   directions:
     - title: Network growth
       text: >-
