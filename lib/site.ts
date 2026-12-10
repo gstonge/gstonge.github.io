@@ -68,7 +68,7 @@ export const site = {
 
 export const nav = [
   { label: "Home", href: "/" },
-  { label: "Publications", href: "/publications" },
   { label: "Research", href: "/research" },
+  { label: "Publications", href: "/publications" },
   { label: "Teaching", href: "/teaching" },
 ];
