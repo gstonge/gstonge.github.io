@@ -102,8 +102,8 @@
   art: surveillance
   tagline: Modeling spatiotemporal spread to design and optimize global surveillance of emerging pathogens.
   summary: >-
-    Detecting an emerging pathogen early buys precious time. We build multiscale
-    stochastic models of global transmission to design and evaluate surveillance
+    Detecting an emerging pathogen early is critical for effective response. We
+    build multiscale stochastic models of global transmission to design and evaluate surveillance
     systems, such as wastewater sampling of aircraft at international airports.
   directions:
     - title: Designing sentinel networks
