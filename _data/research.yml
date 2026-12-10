@@ -137,9 +137,9 @@
     linkText: See the current forecasts
   summary: >-
     Forecasts and scenario projections can guide public health decisions only if
-    they are well calibrated and honestly evaluated. We build forecasting models,
-    develop methods to score them, and create fast tools for real-time outbreak
-    analytics.
+    they are well calibrated and honestly evaluated. We build forecasting models
+    and methods to score them, and develop innovative analytical approaches for
+    real-time outbreak analytics.
   directions:
     - title: Real-time forecasting
       text: >-
@@ -148,18 +148,30 @@
       links:
         - label: CDC FluSight
           url: https://www.cdc.gov/flu-forecasting/data-vis/current-week.html
-    - title: Evaluating forecasts and scenarios
+    - title: Evaluating and aggregating predictions
       text: >-
-        Principled ways to score probabilistic forecasts and long-term scenario
-        projections, from ensembles of scenarios to multivariate scores for
-        whole epidemic trajectories.
+        Scenario projections require different evaluation criteria than
+        short-term forecasts, and stochastic models produce whole trajectories
+        rather than single values. We develop ensembling procedures and
+        multivariate scoring rules, such as the energy score, to aggregate
+        predictions and evaluate their calibration and sharpness.
       papers:
         - 10.1016/j.epidem.2024.100748
         - 10.1016/j.epidem.2026.100929
     - title: Outbreak analytics
       text: >-
-        Fast Bayesian inference and short-term forecasts from noisy surveillance
-        data, and better practices for estimating the reproduction number.
+        Probability generating functions are a fundamental tool of mathematical
+        epidemiology, yet are rarely used in real time during an outbreak. We
+        turn them into efficient computational tools for Bayesian inference and
+        short-term forecasts from noisy surveillance data.
       papers:
         - "2610.17138"
-        - 10.1016/j.epidem.2026.100885
+  spotlight:
+    kicker: Review
+    paper: 10.1016/j.epidem.2026.100885
+    text: >-
+      The instantaneous reproductive number, Rt, became a central monitoring
+      metric during the COVID-19 pandemic, followed by a proliferation of
+      estimation methods and tools. This paper summarizes current methods, along
+      with challenges and recommendations identified by researchers and public
+      health practitioners.
