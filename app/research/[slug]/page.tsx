@@ -54,7 +54,7 @@ export default async function ResearchAreaPage({ params }: { params: Promise<Par
       <section className="mt-8 grid items-center gap-10 md:grid-cols-[1fr_minmax(0,22rem)]">
         <div>
           <p className="text-sm font-medium uppercase tracking-[0.18em] text-accent">
-            Research area {String(index + 1).padStart(2, "0")}
+            Research area
           </p>
           <h1 className="mt-3 font-serif text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             {area.title}

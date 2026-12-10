@@ -13,7 +13,7 @@ export default function ResearchPage() {
     <div className="mx-auto max-w-5xl px-6 py-16">
       <p className="text-sm font-medium uppercase tracking-[0.18em] text-accent">Research</p>
       <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
-        How things spread, and how to see them coming.
+        How things connect, and how that shapes contagion.
       </h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
         We combine network science, stochastic processes, and Bayesian inference
@@ -22,7 +22,7 @@ export default function ResearchPage() {
       </p>
 
       <div className="mt-12 grid gap-6 sm:grid-cols-2">
-        {areas.map((a, i) => (
+        {areas.map((a) => (
           <Link
             key={a.slug}
             href={`/research/${a.slug}/`}
@@ -41,10 +41,7 @@ export default function ResearchPage() {
               )}
             </div>
             <div className="flex flex-1 flex-col p-6">
-              <p className="font-serif text-sm italic text-accent">
-                {String(i + 1).padStart(2, "0")}
-              </p>
-              <h2 className="mt-1 font-serif text-2xl font-medium leading-snug text-foreground">
+              <h2 className="font-serif text-2xl font-medium leading-snug text-foreground">
                 {a.title}
               </h2>
               <p className="mt-2 leading-relaxed text-muted">{a.tagline}</p>

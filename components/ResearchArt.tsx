@@ -15,6 +15,7 @@ const W = 400;
 const H = 300;
 
 function Networks() {
+  // Structure only: all nodes hollow (filled nodes are reserved for "infected" in other areas).
   const r = rng(7);
   const nodes = Array.from({ length: 34 }, () => ({
     x: 30 + r() * (W - 60),
@@ -48,7 +49,7 @@ function Networks() {
           cx={n.x}
           cy={n.y}
           r={3 + deg[i] * 0.9}
-          fill={deg[i] > 4 ? "var(--accent)" : "var(--background)"}
+          fill="var(--background)"
           stroke="var(--accent)"
           strokeWidth={1.5}
         />
@@ -58,48 +59,79 @@ function Networks() {
 }
 
 function Contagion() {
-  const r = rng(11);
+  // A network with ordinary pairwise links plus a few group interactions (hyperedges),
+  // two of which overlap. Filled = infected: the contagion has taken over one group,
+  // is entering the overlapping one, and leaks out through pairwise links.
+  const nodes: { x: number; y: number; inf?: boolean }[] = [
+    { x: 95, y: 108, inf: true }, // 0  group A
+    { x: 132, y: 96, inf: true }, // 1  group A
+    { x: 108, y: 146, inf: true }, // 2  group A
+    { x: 154, y: 132, inf: true }, // 3  shared by A and B
+    { x: 202, y: 118, inf: true }, // 4  group B
+    { x: 214, y: 162 }, // 5  group B
+    { x: 276, y: 186 }, // 6  group C
+    { x: 310, y: 176 }, // 7  group C
+    { x: 302, y: 222 }, // 8  group C
+    { x: 266, y: 226 }, // 9  group C
+    { x: 58, y: 200, inf: true }, // 10
+    { x: 116, y: 238 }, // 11
+    { x: 182, y: 218, inf: true }, // 12
+    { x: 238, y: 66 }, // 13
+    { x: 302, y: 92 }, // 14
+    { x: 348, y: 132 }, // 15
+    { x: 168, y: 52, inf: true }, // 16
+    { x: 350, y: 246 }, // 17
+    { x: 56, y: 62 }, // 18
+  ];
+  const links: [number, number][] = [
+    [2, 10], [10, 11], [11, 12], [12, 5], [12, 9], [4, 13], [13, 16], [16, 1],
+    [13, 14], [14, 15], [15, 7], [8, 17], [0, 18], [5, 6], [2, 12],
+  ];
   const groups = [
-    { x: 105, y: 110, rx: 70, ry: 52, n: 7, inf: 0.85 },
-    { x: 250, y: 95, rx: 58, ry: 44, n: 5, inf: 0.5 },
-    { x: 300, y: 200, rx: 66, ry: 50, n: 6, inf: 0.15 },
-    { x: 160, y: 210, rx: 52, ry: 40, n: 4, inf: 0.6 },
-    { x: 195, y: 150, rx: 34, ry: 28, n: 3, inf: 0.7 },
+    { cx: 122, cy: 122, rx: 54, ry: 42, rot: -8, inf: 1 }, // A: fully infected
+    { cx: 190, cy: 140, rx: 46, ry: 35, rot: 10, inf: 0.6 }, // B: being invaded
+    { cx: 288, cy: 202, rx: 46, ry: 39, rot: 0, inf: 0 }, // C: not yet reached
   ];
   return (
     <>
       {groups.map((g, k) => (
         <ellipse
           key={k}
-          cx={g.x}
-          cy={g.y}
+          cx={g.cx}
+          cy={g.cy}
           rx={g.rx}
           ry={g.ry}
+          transform={`rotate(${g.rot} ${g.cx} ${g.cy})`}
           fill="var(--accent)"
-          fillOpacity={0.06 + g.inf * 0.12}
+          fillOpacity={0.07 + g.inf * 0.13}
           stroke="var(--accent)"
-          strokeOpacity={0.4}
+          strokeOpacity={0.45}
           strokeDasharray="4 4"
         />
       ))}
-      {groups.flatMap((g, k) =>
-        Array.from({ length: g.n }, (_, i) => {
-          const t = (i / g.n) * Math.PI * 2 + r();
-          const s = 0.35 + r() * 0.45;
-          const infected = r() < g.inf;
-          return (
-            <circle
-              key={`${k}-${i}`}
-              cx={g.x + Math.cos(t) * g.rx * s}
-              cy={g.y + Math.sin(t) * g.ry * s}
-              r={6}
-              fill={infected ? "var(--accent)" : "var(--background)"}
-              stroke="var(--accent)"
-              strokeWidth={1.5}
-            />
-          );
-        }),
-      )}
+      {links.map(([i, j]) => (
+        <line
+          key={`${i}-${j}`}
+          x1={nodes[i].x}
+          y1={nodes[i].y}
+          x2={nodes[j].x}
+          y2={nodes[j].y}
+          stroke="var(--accent)"
+          strokeOpacity={0.4}
+          strokeWidth={1.3}
+        />
+      ))}
+      {nodes.map((n, i) => (
+        <circle
+          key={i}
+          cx={n.x}
+          cy={n.y}
+          r={6}
+          fill={n.inf ? "var(--accent)" : "var(--background)"}
+          stroke="var(--accent)"
+          strokeWidth={1.5}
+        />
+      ))}
     </>
   );
 }
@@ -122,27 +154,54 @@ function Surveillance() {
     { x: 215, y: 205, s: true },
     { x: 130, y: 190 },
   ];
-  const routes: [number, number][] = [
-    [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 2], [1, 4], [2, 4], [0, 4],
+  // Directed mobility flows [from, to, weight]. Reciprocal flows curve on opposite sides.
+  const flows: [number, number, number][] = [
+    [0, 1, 2.2], [1, 0, 1], [1, 2, 1.4], [2, 3, 2.6], [3, 4, 1.2], [4, 5, 1],
+    [5, 0, 1.8], [0, 4, 2.4], [4, 0, 1.1], [2, 4, 1.6], [4, 2, 0.8], [1, 4, 0.8],
   ];
+  const gap = 9; // keep arrowheads off the node markers
   return (
     <>
+      <defs>
+        <marker
+          id="flow-arrow"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="4.5"
+          markerHeight="4.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M0,1 L9,5 L0,9 z" fill="var(--accent)" fillOpacity={0.75} />
+        </marker>
+      </defs>
       {dots.map((d, i) => (
         <circle key={i} cx={d.x} cy={d.y} r={1.6} fill="var(--accent)" fillOpacity={0.22} />
       ))}
-      {routes.map(([i, j]) => {
+      {flows.map(([i, j, w]) => {
         const a = hubs[i];
         const b = hubs[j];
-        const mx = (a.x + b.x) / 2;
-        const my = (a.y + b.y) / 2 - Math.hypot(a.x - b.x, a.y - b.y) * 0.25;
+        const len = Math.hypot(b.x - a.x, b.y - a.y);
+        // control point: perpendicular offset to the left of the direction of travel
+        const k = 0.18 * len;
+        const cx = (a.x + b.x) / 2 + ((b.y - a.y) / len) * k;
+        const cy = (a.y + b.y) / 2 - ((b.x - a.x) / len) * k;
+        const pull = (p: { x: number; y: number }) => {
+          const d = Math.hypot(cx - p.x, cy - p.y);
+          return { x: p.x + ((cx - p.x) / d) * gap, y: p.y + ((cy - p.y) / d) * gap };
+        };
+        const s = pull(a);
+        const e = pull(b);
         return (
           <path
             key={`${i}-${j}`}
-            d={`M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}`}
+            d={`M${s.x},${s.y} Q${cx},${cy} ${e.x},${e.y}`}
             fill="none"
             stroke="var(--accent)"
             strokeOpacity={0.5}
-            strokeWidth={1.3}
+            strokeWidth={w}
+            strokeLinecap="round"
+            markerEnd="url(#flow-arrow)"
           />
         );
       })}
@@ -171,23 +230,31 @@ function Surveillance() {
 function Forecasting() {
   const r = rng(5);
   const now = 250;
+  const axis = 250;
   const curve = (x: number) => 230 - 140 * Math.exp(-(((x - 255) / 75) ** 2));
+  const step = 13.5;
+  // observed data up to "now" (filled), held-out data after it (white faces)
   const obs = Array.from({ length: 16 }, (_, i) => {
-    const x = 40 + i * 13.5;
+    const x = 40 + i * step;
     return { x, y: curve(x) + (r() - 0.5) * 14 };
   });
-  const fut = Array.from({ length: 9 }, (_, i) => now + i * 15);
-  const band = (w: number) =>
-    [
-      ...fut.map((x, i) => `${x},${curve(x) - w * i}`),
-      ...fut.reverse().map((x, i) => `${x},${curve(x) + w * (fut.length - 1 - i)}`),
-    ].join(" ");
-  fut.reverse();
+  const held = Array.from({ length: 9 }, (_, i) => {
+    const x = now + 8 + i * step;
+    return { x, y: curve(x) + (r() - 0.5) * 16 };
+  });
+  // forecast: median + nested prediction intervals that keep widening with the horizon
+  const fut = Array.from({ length: 25 }, (_, i) => now + i * 5);
+  const width = (x: number, scale: number) => scale * (5 + 4.6 * Math.sqrt(x - now));
+  const band = (scale: number) => {
+    const up = fut.map((x) => `${x},${curve(x) - width(x, scale)}`);
+    const lo = [...fut].reverse().map((x) => `${x},${Math.min(axis, curve(x) + width(x, scale))}`);
+    return [...up, ...lo].join(" ");
+  };
   return (
     <>
-      <line x1={30} y1={250} x2={375} y2={250} stroke="var(--accent)" strokeOpacity={0.3} />
-      <polygon points={band(9)} fill="var(--accent)" fillOpacity={0.12} />
-      <polygon points={band(4.5)} fill="var(--accent)" fillOpacity={0.2} />
+      <line x1={30} y1={axis} x2={375} y2={axis} stroke="var(--accent)" strokeOpacity={0.3} />
+      <polygon points={band(1)} fill="var(--accent)" fillOpacity={0.12} />
+      <polygon points={band(0.5)} fill="var(--accent)" fillOpacity={0.2} />
       <polyline
         points={fut.map((x) => `${x},${curve(x)}`).join(" ")}
         fill="none"
@@ -195,9 +262,20 @@ function Forecasting() {
         strokeWidth={2}
         strokeDasharray="5 4"
       />
-      <line x1={now} y1={40} x2={now} y2={250} stroke="var(--accent)" strokeOpacity={0.45} strokeDasharray="2 4" />
+      <line x1={now} y1={40} x2={now} y2={axis} stroke="var(--accent)" strokeOpacity={0.45} strokeDasharray="2 4" />
       {obs.map((o, i) => (
-        <circle key={i} cx={o.x} cy={o.y} r={3.5} fill="var(--accent)" />
+        <circle key={`o${i}`} cx={o.x} cy={o.y} r={3.5} fill="var(--accent)" />
+      ))}
+      {held.map((o, i) => (
+        <circle
+          key={`h${i}`}
+          cx={o.x}
+          cy={o.y}
+          r={3.5}
+          fill="var(--background)"
+          stroke="var(--accent)"
+          strokeWidth={1.4}
+        />
       ))}
     </>
   );
