@@ -2,6 +2,7 @@ import Image from "next/image";
 import { marked } from "marked";
 import Link from "next/link";
 import { FiArrowRight, FiFileText } from "react-icons/fi";
+import ResearchArt from "@/components/ResearchArt";
 import SocialLinks from "@/components/SocialLinks";
 import NewsFeed from "@/components/NewsFeed";
 import { getAboutHtml, getNews } from "@/lib/data";
@@ -93,11 +94,24 @@ export default function Home() {
           className="prose-body max-w-3xl text-base leading-relaxed text-foreground/90"
           dangerouslySetInnerHTML={{ __html: aboutHtml }}
         />
-        <Link
-          href="/research/"
-          className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
-        >
-          Explore my research <FiArrowRight className="transition-transform group-hover:translate-x-0.5" />
+        <Link href="/research/" className="group mt-8 flex max-w-3xl items-center justify-between gap-6">
+          {/* the four research-area illustrations as a small overlapping stack; they fan out on hover */}
+          <span className="relative hidden h-[155px] w-[576px] shrink-0 md:block" aria-hidden="true">
+            {(["networks", "contagion", "surveillance", "forecasting"] as const).map((art, i) => (
+              <span
+                key={art}
+                className={`absolute block aspect-[4/3] w-[180px] overflow-hidden rounded-xl bg-surface shadow-sm ring-1 ring-border transition-transform duration-300 ease-out ${
+                  ["", "group-hover:translate-x-2", "group-hover:translate-x-4", "group-hover:translate-x-6"][i]
+                }`}
+                style={{ left: `${i * 132}px`, top: i % 2 === 0 ? "0px" : "20px", zIndex: i + 1 }}
+              >
+                <ResearchArt art={art} className="absolute inset-0 h-full w-full p-2" />
+              </span>
+            ))}
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent group-hover:underline">
+            Explore my research <FiArrowRight className="transition-transform group-hover:translate-x-0.5" />
+          </span>
         </Link>
       </section>
 
