@@ -243,23 +243,23 @@ function Forecasting() {
     const x = now + 8 + i * step;
     return { x, y: curve(x) + (r() - 0.5) * 16 };
   });
-  // forecast: median + nested prediction intervals (half-widths of the outer band).
-  // Already visible at the first horizon, widens monotonically up to the peak (the most
-  // uncertain part), then narrows only slightly: still clearly uncertain at the end.
+  // Forecast: median + nested prediction intervals. Each band edge is itself a plausible
+  // epidemic curve (higher/later/broader peak for the upper edge, lower/earlier/narrower for
+  // the lower one), anchored near the last observation. This gives a band that is already
+  // visible at the first horizon, is widest around the peak, and narrows only slightly after
+  // it (thickness measured along the curve: ~10 → ~60 at the peak → ~40 at the end).
   const end = 370;
   const fut = Array.from({ length: (end - now) / 5 + 1 }, (_, i) => now + i * 5);
-  const w0 = 16; // first horizon
-  const wPeak = 48; // at the peak
-  const wEnd = 38; // last horizon
-  const smooth = (t: number) => t * t * (3 - 2 * t); // smoothstep: flat at both ends
-  const width = (x: number, scale: number) =>
-    scale *
-    (x <= peak
-      ? w0 + (wPeak - w0) * smooth((x - now) / (peak - now))
-      : wPeak - (wPeak - wEnd) * smooth((x - peak) / (end - peak)));
-  const band = (scale: number) => {
-    const up = fut.map((x) => `${x},${curve(x) - width(x, scale)}`);
-    const lo = [...fut].reverse().map((x) => `${x},${Math.min(axis, curve(x) + width(x, scale))}`);
+  const epi = (x: number, A: number, p: number, s: number) => 230 - A * Math.exp(-(((x - p) / s) ** 2));
+  const edge = (x: number, sign: number, k: number) => {
+    // sign -1: upper edge (more cases, smaller y); +1: lower edge. k scales the spread.
+    const f = (t: number) => epi(t, 140 * (1 - sign * k * 0.22), peak - sign * k * 8, 75 * (1 - sign * k * 0.21));
+    const anchor = curve(now) + sign * k * 6;
+    return Math.min(axis, f(x) + (anchor - f(now)) * Math.exp(-(x - now) / 25));
+  };
+  const band = (k: number) => {
+    const up = fut.map((x) => `${x},${edge(x, -1, k)}`);
+    const lo = [...fut].reverse().map((x) => `${x},${edge(x, 1, k)}`);
     return [...up, ...lo].join(" ");
   };
   return (
