@@ -245,7 +245,7 @@ function Forecasting() {
   });
   const held = Array.from({ length: 9 }, (_, i) => {
     const x = now + 8 + i * step;
-    return { x, y: noisy(curve(x) + 7 * Math.sin((x - now) / 45)) }; // slight bias vs. the median
+    return { x, y: noisy(curve(x) + 30 * Math.sin((x - now) / 45)) }; // slight bias vs. the median
   });
   // forecast: median + nested prediction intervals (half-widths of the outer band).
   // Already visible at the first horizon, widens monotonically up to the peak (the most
@@ -272,16 +272,27 @@ function Forecasting() {
       : wPeak -
         (wPeak - wEnd) * smooth((x - peak) / (end - peak)) +
         6 * Math.sin(Math.PI * ((x - peak) / (end - peak))))); // a bit wider between peak and end
+  // Bottom of the light (outer) band: the symmetric lower edge with a small, smooth correction
+  // that pulls it up a little (slightly at the start and peak, more toward the end).
+  const bottomAdj = (x: number) =>
+    x <= peak
+      ? -5 -
+        2 * smooth((x - now) / (peak - now)) - // -5 at the first horizon -> -7 at the peak
+        5 * 6.75 * ((x - now) / (peak - now)) * (1 - (x - now) / (peak - now)) ** 2 // steeper early rise, same start/peak
+      : -7 - 9 * smooth((x - peak) / (end - peak)); // -7 at the peak -> -16 at the end
+  const outerBottom = (x: number) => Math.min(axis, curve(x) + width(x, 1) + bottomAdj(x));
   const band = (scale: number) => {
     const up = fut.map((x) => `${X(x)},${curve(x) - width(x, scale)}`);
-    const lo = [...fut].reverse().map((x) => `${X(x)},${Math.min(axis, curve(x) + width(x, scale))}`);
+    const lo = [...fut]
+      .reverse()
+      .map((x) => `${X(x)},${scale === 1 ? outerBottom(x) : Math.min(axis, curve(x) + width(x, scale))}`);
     return [...up, ...lo].join(" ");
   };
   return (
     <g transform={`translate(${shift} 0)`}>
       <line x1={30} y1={axis} x2={X(cut + 10)} y2={axis} stroke="var(--accent)" strokeOpacity={0.3} />
       <polygon points={band(1)} fill="var(--accent)" fillOpacity={0.12} />
-      <polygon points={band(0.5)} fill="var(--accent)" fillOpacity={0.2} />
+      <polygon points={band(0.42)} fill="var(--accent)" fillOpacity={0.2} />
       <polyline
         points={fut.map((x) => `${X(x)},${curve(x)}`).join(" ")}
         fill="none"
