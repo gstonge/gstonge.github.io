@@ -55,8 +55,7 @@
     Contagions spread through complex, adaptive structures formed of groups —
     households, workplaces, online communities. Contagions rarely spread alone:
     they interact with one another, and their forms reflect diverse transmission
-    mechanisms, from biological infection to social influence. We develop mathematical frameworks for
-    these contagions on networks and uncover the new phenomena they produce.
+    mechanisms, from biological infection to social influence. We develop mathematical frameworks for these dynamics on networks and uncover the phenomena they produce.
   directions:
     - title: Localization
       text: >-
