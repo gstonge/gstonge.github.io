@@ -52,12 +52,11 @@
   art: contagion
   tagline: How heterogeneity and group structure shape the spread of diseases, behaviors, and information.
   summary: >-
-    Contagions spread through complex, adaptive structures of interacting
-    groups — households, workplaces, online communities — shaped by homophily
-    and rewired by the spread itself. Their mechanisms range from biological to
-    social, taking diverse, often nonlinear forms. We develop mathematical
-    frameworks for these contagions on networks and uncover the new phenomena
-    they produce.
+    Contagions spread through complex, adaptive structures formed of groups —
+    households, workplaces, online communities. They interact with one another,
+    and they have various forms representing diverse transmission mechanisms,
+    from biological to social dynamics. We develop mathematical frameworks for
+    these contagions on networks and uncover the new phenomena they produce.
   directions:
     - title: Localization
       text: >-
