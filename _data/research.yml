@@ -52,16 +52,18 @@
   art: contagion
   tagline: How heterogeneity and group structure shape the spread of diseases, behaviors, and information.
   summary: >-
-    Real contagions spread through groups — households, workplaces, classrooms,
-    online communities — not just through pairwise contacts. We develop
-    mathematical frameworks for these higher-order structures and uncover the
-    new phenomena they produce.
+    Contagions spread through complex, adaptive structures of interacting
+    groups — households, workplaces, online communities — shaped by homophily
+    and rewired by the spread itself. Their mechanisms range from biological to
+    social, taking diverse, often nonlinear forms. We develop mathematical
+    frameworks for these contagions on networks and uncover the new phenomena
+    they produce.
   directions:
-    - title: Mesoscopic localization
+    - title: Localization
       text: >-
-        Contagions that concentrate and survive only around large groups, with
-        direct consequences for interventions such as cancelling large
-        gatherings, and for the siloing of information in organizations.
+        Contagions can concentrate and survive around certain substructures,
+        with direct consequences for interventions such as cancelling large
+        gatherings, and for the diffusion of information in organizations.
       papers:
         - 10.1103/PhysRevLett.126.098301
         - 10.1103/PhysRevE.103.032301
@@ -69,9 +71,9 @@
         - 10.1088/2632-072X/ace602
     - title: Nonlinear contagion, behavior, and adaptation
       text: >-
-        How heterogeneous exposure, social reinforcement, conformity, and
-        changing group membership reshape spreading — producing discontinuous
-        transitions, bistability, and new dynamical regimes.
+        Heterogeneous exposure, social reinforcement, conformity, and changing
+        groups reshape spreading, producing discontinuous transitions,
+        bistability, and new dynamical regimes.
       papers:
         - 10.1103/PhysRevLett.127.158301
         - 10.1038/s41467-025-59777-0

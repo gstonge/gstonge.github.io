@@ -97,15 +97,12 @@ export default async function ResearchAreaPage({ params }: { params: Promise<Par
       <section className="mt-16">
         <h2 className="font-serif text-3xl font-semibold tracking-tight">Key directions</h2>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {area.directions.map((d, i) => (
+          {area.directions.map((d) => (
             <article
               key={d.title}
               className="flex flex-col rounded-2xl border border-border p-6 transition-colors hover:border-accent/60"
             >
-              <p className="font-serif text-3xl italic leading-none text-accent/70">
-                {String(i + 1).padStart(2, "0")}
-              </p>
-              <h3 className="mt-3 font-serif text-xl font-medium leading-snug text-foreground">
+              <h3 className="font-serif text-xl font-medium leading-snug text-foreground">
                 {d.title}
               </h3>
               <p className="mb-5 mt-2 text-sm leading-relaxed text-muted">{d.text}</p>
