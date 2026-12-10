@@ -161,6 +161,16 @@ function Surveillance() {
     { ...spread(215, 205), s: true, inf: true },
     { ...spread(130, 190) },
   ];
+  // Population density: extra dots (half-step offset grid) around each airport, and dots get
+  // darker closer to an airport, like population centers served by it.
+  const nearest = (x: number, y: number) => Math.min(...hubs.map((h) => Math.hypot(x - h.x, y - h.y)));
+  for (let y = 150 - 110 * SY + 6; y <= 150 + 110 * SY; y += 12)
+    for (let x = 200 - 140 * SX + 6; x <= 200 + 140 * SX; x += 12) {
+      const dx = (x - 200) / (140 * SX);
+      const dy = (y - 150) / (110 * SY);
+      if (dx * dx + dy * dy < 1 && nearest(x, y) < 32 && r() < 0.85) dots.push({ x, y });
+    }
+  const dotOpacity = (x: number, y: number) => 0.18 + 0.32 * Math.exp(-((nearest(x, y) / 24) ** 2));
   // Directed mobility flows [from, to, weight]. Reciprocal flows curve on opposite sides.
   const flows: [number, number, number][] = [
     [0, 1, 2.2], [1, 0, 1], [1, 2, 1.4], [2, 3, 2.6], [3, 4, 1.2], [4, 5, 1],
@@ -183,7 +193,7 @@ function Surveillance() {
         </marker>
       </defs>
       {dots.map((d, i) => (
-        <circle key={i} cx={d.x} cy={d.y} r={1.6} fill="var(--accent)" fillOpacity={0.22} />
+        <circle key={i} cx={d.x} cy={d.y} r={1.6} fill="var(--accent)" fillOpacity={dotOpacity(d.x, d.y)} />
       ))}
       {flows.map(([i, j, w]) => {
         const a = hubs[i];
