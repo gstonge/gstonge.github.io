@@ -16,25 +16,27 @@
   art: networks
   tagline: Inferring how networks form and what their structure reveals.
   summary: >-
-    Network data never come with instructions. We develop statistical models to
-    infer how networks formed, what their structure means, and how to compare
-    them — and mathematical tools to reduce the dynamics they support to their
-    essentials.
+    Networks do not come with an instruction manual: they evolve, are measured
+    imperfectly, and support complex dynamics. We develop models to describe and
+    infer how networks form and what their structure reveals, and mathematical
+    approaches to capture the dynamics unfolding on them.
   directions:
-    - title: Network archaeology
+    - title: Network growth
       text: >-
-        Reconstructing the past of a network from its present structure:
-        when the history of a growing network can be recovered, and how to
-        infer it exactly and efficiently.
+        Many networks grow over time, such as citation networks, the Web, or
+        protein interaction networks. We design stochastic models for their
+        evolution and statistical inference to reconstruct their past from their
+        present structure.
       papers:
         - 10.1103/PhysRevX.9.041056
         - 10.1103/PhysRevLett.126.038301
         - 10.1103/PhysRevE.97.032309
-    - title: Inferring and comparing structure
+    - title: Analyzing and comparing structure
       text: >-
-        What structure can be detected in a network, how to compare networks in
-        a principled way, and which "complex" features are mere artifacts of how
-        the network was built.
+        Complex networks live between order and randomness: their modular and
+        hierarchical organization is hidden by noise and artifacts of how they
+        are measured. Principled inference makes it possible to analyze and
+        compare networks in a meaningful way.
       papers:
         - 10.1103/PhysRevE.98.032309
         - 10.1098/rspa.2019.0744
@@ -43,7 +45,7 @@
       text: >-
         Compressing high-dimensional dynamics on networks into a few equations
         that preserve their essential collective behavior, such as
-        synchronization.
+        synchronization or the onset of spreading in contagions.
       papers:
         - 10.1103/PhysRevResearch.2.043215
 
