@@ -156,7 +156,7 @@ function Surveillance() {
   const hubs: { x: number; y: number; s?: boolean; inf?: boolean }[] = [
     { ...spread(110, 110), s: true, inf: true },
     { ...spread(180, 85) },
-    { ...spread(265, 105), s: true },
+    { ...spread(265, 105) },
     { ...spread(300, 175) },
     { ...spread(215, 205), s: true, inf: true },
     { ...spread(130, 190) },

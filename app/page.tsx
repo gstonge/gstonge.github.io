@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { marked } from "marked";
-import { FiFileText } from "react-icons/fi";
+import Link from "next/link";
+import { FiArrowRight, FiFileText } from "react-icons/fi";
 import SocialLinks from "@/components/SocialLinks";
 import NewsFeed from "@/components/NewsFeed";
 import { getAboutHtml, getNews } from "@/lib/data";
@@ -92,6 +93,12 @@ export default function Home() {
           className="prose-body max-w-3xl text-base leading-relaxed text-foreground/90"
           dangerouslySetInnerHTML={{ __html: aboutHtml }}
         />
+        <Link
+          href="/research/"
+          className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+        >
+          Explore my research <FiArrowRight className="transition-transform group-hover:translate-x-0.5" />
+        </Link>
       </section>
 
       <hr className="border-border" />

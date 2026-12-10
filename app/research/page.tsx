@@ -12,7 +12,7 @@ export default function ResearchPage() {
   return (
     <div className="mx-auto max-w-5xl px-6 py-16">
       <p className="text-sm font-medium uppercase tracking-[0.18em] text-accent">Research</p>
-      <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+      <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold leading-[1.15] tracking-tight">
         How things connect, and how that shapes contagion.
       </h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
