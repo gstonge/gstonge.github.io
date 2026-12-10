@@ -145,6 +145,26 @@ export default async function ResearchAreaPage({ params }: { params: Promise<Par
               )}
             </article>
           ))}
+          {area.spotlight && (
+            <article className="flex flex-col rounded-2xl bg-surface p-6 ring-1 ring-border">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                {area.spotlight.kicker}
+              </p>
+              <h3 className="mt-2 font-serif text-xl font-medium leading-snug text-foreground">
+                {area.spotlight.paper.title}
+              </h3>
+              <p className="mt-1 text-xs italic text-muted">{paperMeta(area.spotlight.paper)}</p>
+              <p className="mb-5 mt-2 text-sm leading-relaxed text-foreground/85">{area.spotlight.text}</p>
+              <a
+                href={paperUrl(area.spotlight.paper)}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-auto inline-flex w-fit items-center gap-1.5 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+              >
+                Read the {area.spotlight.kicker.toLowerCase()} <FiArrowUpRight />
+              </a>
+            </article>
+          )}
         </div>
       </section>
 
@@ -160,28 +180,6 @@ export default async function ResearchAreaPage({ params }: { params: Promise<Par
             ))}
           </ul>
         </section>
-      )}
-
-      {/* Spotlight */}
-      {area.spotlight && (
-        <aside className="mt-14 overflow-hidden rounded-2xl bg-surface p-8 ring-1 ring-border sm:p-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-            {area.spotlight.kicker}
-          </p>
-          <h2 className="mt-3 max-w-3xl font-serif text-2xl font-medium leading-snug text-foreground sm:text-3xl">
-            {area.spotlight.paper.title}
-          </h2>
-          <p className="mt-2 text-sm italic text-muted">{paperMeta(area.spotlight.paper)}</p>
-          <p className="mt-4 max-w-2xl leading-relaxed text-foreground/85">{area.spotlight.text}</p>
-          <a
-            href={paperUrl(area.spotlight.paper)}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
-          >
-            Read the {area.spotlight.kicker.toLowerCase()} <FiArrowUpRight />
-          </a>
-        </aside>
       )}
 
       {/* Prev / next */}

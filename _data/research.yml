@@ -85,15 +85,6 @@
       papers:
         - 10.1073/pnas.2312202121
         - "2605.00791"
-    - title: Generating functions
-      text: >-
-        Exact descriptions of the randomness of outbreaks with probability
-        generating functions, turned into practical computational tools.
-      papers:
-        - "2610.17138"
-      links:
-        - label: cosmo-notes
-          url: https://cosmo-notes.github.io/
   spotlight:
     kicker: Review
     paper: 10.1038/s44260-025-00050-2
