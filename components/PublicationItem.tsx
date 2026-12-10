@@ -10,7 +10,7 @@ function highlightAuthors(authors: string) {
     <Fragment key={i}>
       {seg}
       {i < segments.length - 1 && (
-        <span className="font-semibold text-foreground">{ME}</span>
+        <span className="font-medium text-foreground/85">{ME}</span>
       )}
     </Fragment>
   ));
