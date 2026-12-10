@@ -95,6 +95,9 @@ export default function Home() {
           dangerouslySetInnerHTML={{ __html: aboutHtml }}
         />
         <Link href="/research/" className="group mt-8 flex max-w-3xl items-center justify-between gap-6">
+          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent group-hover:underline">
+            Explore my research <FiArrowRight className="transition-transform group-hover:translate-x-0.5" />
+          </span>
           {/* the four research-area illustrations as a small overlapping stack; they fan out on hover */}
           <span className="relative hidden h-[155px] w-[576px] shrink-0 md:block" aria-hidden="true">
             {(["networks", "contagion", "surveillance", "forecasting"] as const).map((art, i) => (
@@ -108,9 +111,6 @@ export default function Home() {
                 <ResearchArt art={art} className="absolute inset-0 h-full w-full p-2" />
               </span>
             ))}
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent group-hover:underline">
-            Explore my research <FiArrowRight className="transition-transform group-hover:translate-x-0.5" />
           </span>
         </Link>
       </section>
