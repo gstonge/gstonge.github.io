@@ -234,54 +234,69 @@ function Forecasting() {
   const axis = 250;
   const curve = (x: number) => 230 - 140 * Math.exp(-(((x - peak) / 75) ** 2));
   const step = 13.5;
+  // Count-like noise: Gaussian with a standard deviation that grows like sqrt(cases),
+  // as for Poisson counts (cases = height above the axis).
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
+  const noisy = (y: number) => y + 0.7 * Math.sqrt(Math.max(axis - y, 0)) * gauss();
   // observed data up to "now" (filled), held-out data after it (white faces)
   const obs = Array.from({ length: 12 }, (_, i) => {
     const x = 40 + i * step;
-    return { x, y: curve(x) + (r() - 0.5) * 14 };
+    return { x, y: noisy(curve(x)) };
   });
-  const held = Array.from({ length: 13 }, (_, i) => {
+  const held = Array.from({ length: 9 }, (_, i) => {
     const x = now + 8 + i * step;
-    return { x, y: curve(x) + (r() - 0.5) * 16 };
+    return { x, y: noisy(curve(x) + 7 * Math.sin((x - now) / 45)) }; // slight bias vs. the median
   });
-  // Forecast: median + nested prediction intervals. Each band edge is itself a plausible
-  // epidemic curve (higher/later/broader peak for the upper edge, lower/earlier/narrower for
-  // the lower one), anchored near the last observation. This gives a band that is already
-  // visible at the first horizon, is widest around the peak, and narrows only slightly after
-  // it (thickness measured along the curve: ~10 → ~60 at the peak → ~40 at the end).
-  const end = 370;
-  const fut = Array.from({ length: (end - now) / 5 + 1 }, (_, i) => now + i * 5);
-  const epi = (x: number, A: number, p: number, s: number) => 230 - A * Math.exp(-(((x - p) / s) ** 2));
-  const edge = (x: number, sign: number, k: number) => {
-    // sign -1: upper edge (more cases, smaller y); +1: lower edge. k scales the spread.
-    const f = (t: number) => epi(t, 140 * (1 - sign * k * 0.22), peak - sign * k * 8, 75 * (1 - sign * k * 0.21));
-    const anchor = curve(now) + sign * k * 6;
-    return Math.min(axis, f(x) + (anchor - f(now)) * Math.exp(-(x - now) / 25));
-  };
-  const band = (k: number) => {
-    const up = fut.map((x) => `${x},${edge(x, -1, k)}`);
-    const lo = [...fut].reverse().map((x) => `${x},${edge(x, 1, k)}`);
+  // forecast: median + nested prediction intervals (half-widths of the outer band).
+  // Already visible at the first horizon, widens monotonically up to the peak (the most
+  // uncertain part), then narrows only slightly: still clearly uncertain at the end.
+  const end = 370; // shape parameter: the band keeps the shape it had over the full horizon
+  const cut = now + 8 + 8 * step; // ...but the series is drawn only up to the last held-out point
+  const fut = [...Array.from({ length: Math.floor((cut - now) / 5) + 1 }, (_, i) => now + i * 5), cut];
+  const sx = 1.15; // horizontal stretch (makes the drawing a bit wider)
+  const X = (x: number) => 30 + (x - 30) * sx;
+  const shift = W / 2 - (30 + X(cut + 10)) / 2; // re-center the drawing
+  const w0 = 22; // first horizon
+  const wPeak = 58; // at the peak
+  const wEnd = 38; // last horizon
+  const smooth = (t: number) => t * t * (3 - 2 * t); // smoothstep: flat at both ends
+  const easeOut = (t: number) => t * (2 - t); // grows right from the start, flat at the peak
+  const taperFrom = 295; // narrowing starts around the last 6 held-out points
+  const taper = (x: number) => (x <= taperFrom ? 1 : 1 - 0.25 * smooth((x - taperFrom) / (end - taperFrom)));
+  const width = (x: number, scale: number) =>
+    scale *
+    taper(x) *
+    (8 + // a little more uncertainty everywhere
+    (x <= peak
+      ? w0 + (wPeak - w0) * easeOut((x - now) / (peak - now))
+      : wPeak -
+        (wPeak - wEnd) * smooth((x - peak) / (end - peak)) +
+        6 * Math.sin(Math.PI * ((x - peak) / (end - peak))))); // a bit wider between peak and end
+  const band = (scale: number) => {
+    const up = fut.map((x) => `${X(x)},${curve(x) - width(x, scale)}`);
+    const lo = [...fut].reverse().map((x) => `${X(x)},${Math.min(axis, curve(x) + width(x, scale))}`);
     return [...up, ...lo].join(" ");
   };
   return (
-    <>
-      <line x1={30} y1={axis} x2={375} y2={axis} stroke="var(--accent)" strokeOpacity={0.3} />
+    <g transform={`translate(${shift} 0)`}>
+      <line x1={30} y1={axis} x2={X(cut + 10)} y2={axis} stroke="var(--accent)" strokeOpacity={0.3} />
       <polygon points={band(1)} fill="var(--accent)" fillOpacity={0.12} />
       <polygon points={band(0.5)} fill="var(--accent)" fillOpacity={0.2} />
       <polyline
-        points={fut.map((x) => `${x},${curve(x)}`).join(" ")}
+        points={fut.map((x) => `${X(x)},${curve(x)}`).join(" ")}
         fill="none"
         stroke="var(--accent)"
         strokeWidth={2}
         strokeDasharray="5 4"
       />
-      <line x1={now} y1={40} x2={now} y2={axis} stroke="var(--accent)" strokeOpacity={0.45} strokeDasharray="2 4" />
+      <line x1={X(now)} y1={40} x2={X(now)} y2={axis} stroke="var(--accent)" strokeOpacity={0.45} strokeDasharray="2 4" />
       {obs.map((o, i) => (
-        <circle key={`o${i}`} cx={o.x} cy={o.y} r={3.5} fill="var(--accent)" />
+        <circle key={`o${i}`} cx={X(o.x)} cy={o.y} r={3.5} fill="var(--accent)" />
       ))}
       {held.map((o, i) => (
         <circle
           key={`h${i}`}
-          cx={o.x}
+          cx={X(o.x)}
           cy={o.y}
           r={3.5}
           fill="var(--background)"
@@ -289,7 +304,7 @@ function Forecasting() {
           strokeWidth={1.4}
         />
       ))}
-    </>
+    </g>
   );
 }
 
