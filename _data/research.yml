@@ -145,7 +145,7 @@
       text: >-
         Operational forecasts submitted every week during the influenza season,
         alongside other teams, to inform public health planning. Each forecast
-        provides stochastic predictions, reported as quantiles, for influenza
+        is a stochastic prediction, reported as quantiles, for influenza
         hospital admissions up to four weeks ahead.
       links:
         - label: CDC FluSight
