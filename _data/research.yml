@@ -14,7 +14,7 @@
 - slug: networks
   title: Complex networks modeling
   art: networks
-  tagline: Inferring how networks form, what their structure reveals, and how to compare them.
+  tagline: Inferring how networks form and what their structure reveals.
   summary: >-
     Network data never come with instructions. We develop statistical models to
     infer how networks formed, what their structure means, and how to compare
@@ -50,7 +50,7 @@
 - slug: contagion
   title: Contagion on networks
   art: contagion
-  tagline: How group structure shapes the spread of diseases, behaviors, and information.
+  tagline: How heterogeneity and group structure shape the spread of diseases, behaviors, and information.
   summary: >-
     Real contagions spread through groups — households, workplaces, classrooms,
     online communities — not just through pairwise contacts. We develop
@@ -105,7 +105,7 @@
 - slug: surveillance
   title: Sentinel surveillance
   art: surveillance
-  tagline: Designing global systems that detect emerging pathogens as early as possible.
+  tagline: Modeling spatiotemporal spread to design and optimize global surveillance of emerging pathogens.
   summary: >-
     Detecting an emerging pathogen early buys precious time. We build global
     transmission models to design and evaluate surveillance systems, such as
@@ -137,7 +137,7 @@
 - slug: forecasting
   title: Epidemic forecasting
   art: forecasting
-  tagline: Building, evaluating, and deploying epidemic forecasts in real time.
+  tagline: Building, deploying, and evaluating epidemic forecasts in real time.
   callout:
     label: Live
     text: >-

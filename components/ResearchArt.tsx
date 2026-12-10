@@ -86,6 +86,8 @@ function Contagion() {
   const links: [number, number][] = [
     [2, 10], [10, 11], [11, 12], [12, 5], [12, 9], [4, 13], [13, 16], [16, 1],
     [13, 14], [14, 15], [15, 7], [8, 17], [0, 18], [5, 6], [2, 12],
+    [16, 18], [3, 12], [15, 17], [14, 7], [11, 2], // a few more pairwise links
+    [0, 1], [1, 3], [4, 5], [6, 7], [8, 9], // links inside groups
   ];
   const groups = [
     { cx: 122, cy: 122, rx: 54, ry: 42, rot: -8, inf: 1 }, // A: fully infected
