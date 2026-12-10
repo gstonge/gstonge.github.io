@@ -53,9 +53,9 @@
   tagline: How heterogeneity and group structure shape the spread of diseases, behaviors, and information.
   summary: >-
     Contagions spread through complex, adaptive structures formed of groups —
-    households, workplaces, online communities. They interact with one another,
-    and they have various forms representing diverse transmission mechanisms,
-    from biological to social dynamics. We develop mathematical frameworks for
+    households, workplaces, online communities. Contagions rarely spread alone:
+    they interact with one another, and their forms reflect diverse transmission
+    mechanisms, from biological infection to social influence. We develop mathematical frameworks for
     these contagions on networks and uncover the new phenomena they produce.
   directions:
     - title: Localization
@@ -99,7 +99,7 @@
     kicker: Review
     paper: 10.1038/s44260-025-00050-2
     text: >-
-      Diseases, beliefs, and stories rarely spread alone. This review surveys how
+      Diseases, beliefs, and stories co-evolve. This review surveys how
       interacting contagions are modeled across fields, and calls for a unified
       science of biological and social contagions.
 
