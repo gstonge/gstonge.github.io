@@ -144,7 +144,9 @@
     - title: Real-time forecasting
       text: >-
         Operational forecasts submitted every week during the influenza season,
-        alongside other teams, to inform public health planning.
+        alongside other teams, to inform public health planning. Each forecast
+        provides quantiles of influenza hospital admissions up to four weeks
+        ahead.
       links:
         - label: CDC FluSight
           url: https://www.cdc.gov/flu-forecasting/data-vis/current-week.html
