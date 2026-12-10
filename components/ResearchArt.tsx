@@ -140,21 +140,26 @@ function Contagion() {
 
 function Surveillance() {
   const r = rng(3);
+  // spread the drawing out a bit around the center
+  const SX = 1.15;
+  const SY = 1.12;
+  const spread = (x: number, y: number) => ({ x: 200 + (x - 200) * SX, y: 150 + (y - 150) * SY });
   // dotted "globe"
   const dots: { x: number; y: number }[] = [];
-  for (let y = 40; y <= 260; y += 12)
-    for (let x = 60; x <= 340; x += 12) {
-      const dx = (x - 200) / 140;
-      const dy = (y - 150) / 110;
+  for (let y = 150 - 110 * SY; y <= 150 + 110 * SY; y += 12)
+    for (let x = 200 - 140 * SX; x <= 200 + 140 * SX; x += 12) {
+      const dx = (x - 200) / (140 * SX);
+      const dy = (y - 150) / (110 * SY);
       if (dx * dx + dy * dy < 1 && r() < 0.55) dots.push({ x, y });
     }
-  const hubs = [
-    { x: 110, y: 110, s: true },
-    { x: 180, y: 85 },
-    { x: 265, y: 105, s: true },
-    { x: 300, y: 175 },
-    { x: 215, y: 205, s: true },
-    { x: 130, y: 190 },
+  // s: sentinel site (radar rings); inf: infected (filled)
+  const hubs: { x: number; y: number; s?: boolean; inf?: boolean }[] = [
+    { ...spread(110, 110), s: true, inf: true },
+    { ...spread(180, 85) },
+    { ...spread(265, 105), s: true },
+    { ...spread(300, 175) },
+    { ...spread(215, 205), s: true, inf: true },
+    { ...spread(130, 190) },
   ];
   // Directed mobility flows [from, to, weight]. Reciprocal flows curve on opposite sides.
   const flows: [number, number, number][] = [
@@ -219,7 +224,7 @@ function Surveillance() {
             cx={h.x}
             cy={h.y}
             r={5}
-            fill={h.s ? "var(--accent)" : "var(--background)"}
+            fill={h.inf ? "var(--accent)" : "var(--background)"}
             stroke="var(--accent)"
             strokeWidth={1.5}
           />
