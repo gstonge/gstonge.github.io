@@ -79,9 +79,10 @@
         - "2605.25875"
     - title: Inference bias
       text: >-
-        Heterogeneity and averaging can make a simple, linear contagion look
-        complex in data — a pitfall for anyone inferring transmission mechanisms
-        from incidence data.
+        Heterogeneity of interactions is almost never perfectly measured, and
+        ignoring it can bias statistical inference made from time series: a
+        cautionary tale for anyone aiming to infer transmission mechanisms from
+        data.
       papers:
         - 10.1073/pnas.2312202121
         - "2605.00791"
