@@ -27,7 +27,7 @@ export const site = {
   shortBio:
     "I build mathematical models and computational tools to better predict, monitor, and control contagion dynamics in interconnected systems.",
   email: "gstonge@uottawa.ca",
-  photo: "/assets/images/headshot_v4.jpg",
+  photo: "/assets/images/headshot_guillaume_st-onge.jpg",
   cv: {
     en: "/assets/resume/st-onge_cv_en.pdf",
     fr: "/assets/resume/st-onge_cv_fr.pdf",
